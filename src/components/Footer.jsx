@@ -9,19 +9,19 @@ function Footer() {
         .payment-grid {
           display: flex;
           flex-direction: row;
-          gap: 2px;
+          gap: 4px;
         }
       @media (max-width: 640px) {
         .payment-grid {
           flex-direction: row !important;
           flex-wrap: no-wrap;
-          gap: 4px;
+          gap: 6px;
         }
         .payment-grid > div {
           flex: 1;
-          min-width: 80px;
+          min-width: 60px;
           font-size: 7px;
-          padding: 6px 4px !important;
+          padding: 4px 4px !important;
           justify-content: center;
         }
       }
@@ -69,7 +69,7 @@ function Footer() {
           <p className="text-sm leading-relaxed mb-6" style={{ color: "#9a9a9a" }}>
             With same-day delivery and a handpicked selection of luxury arrangements, we make it effortless to find the perfect flowers tailored to your taste.
           </p>
-          <div className="flex gap-9">
+          <div className="flex gap-4">
             <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
               className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
               <FaFacebook />
@@ -96,13 +96,13 @@ function Footer() {
             </a>
           </div>
               {/* Payment Options */}
-        <div className="flex gap-1 mt-8">
+        <div className="flex flex-wrap gap-1 mt-8">
           <h4 className="text-xs tracking-wide font-bold mb-1 mt-2 mr-3" style={{ color: "#c9a84c" }}>PAYMENT OPTIONS</h4>
         
           <div className="payment-grid">
-            {["Visa", "Mastercard", "GCash", "Maya"].map((pay) => (
+            {["Visa", "Paypal", "GCash", "Maya"].map((pay) => (
               <div key={pay}
-                className="flex justify-items-start gap-2 py-2 px-2 rounded text-sm"
+                className="flex justify-items-start gap-4 py-2 px-2 rounded text-sm"
                 style={{ backgroundColor: "#2a2a2a", color: "#777" }}>
                 <span>💳</span>
                 <span>{pay}</span>

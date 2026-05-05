@@ -1,22 +1,41 @@
-
-// src/firebase/realtime.js
-import { ref, set, get, onValue, push, remove, serverTimestamp } from "firebase/database";
+import {
+  ref,
+  set,
+  onValue,
+  onDisconnect
+} from "firebase/database";
 import { rtdb } from "./config";
 
 // Live cart
-export const setLiveCart = (userId, items) =>
-  set(ref(rtdb, `carts/${userId}`), { items, updatedAt: serverTimestamp() });
+export const setLiveCart = async (userId, items) => {
+  await set(ref(rtdb, `carts/${userId}`), {
+    items,
+    updatedAt: { ".sv": "timestamp" }
+  });
+};
 
-export const subscribeToCart = (userId, callback) =>
-  onValue(ref(rtdb, `carts/${userId}`), (snap) => callback(snap.val()));
+export const subscribeToCart = (userId, callback) => {
+  const cartRef = ref(rtdb, `carts/${userId}`);
+  return onValue(cartRef, (snap) => callback(snap.val()));
+};
 
-// Product stock (live)
-export const subscribeToStock = (productId, callback) =>
-  onValue(ref(rtdb, `stock/${productId}`), (snap) => callback(snap.val()));
+// Product stock
+export const subscribeToStock = (productId, callback) => {
+  const stockRef = ref(rtdb, `stock/${productId}`);
+  return onValue(stockRef, (snap) => callback(snap.val()));
+};
 
-// User online presence
-export const setUserOnline = (userId) =>
-  set(ref(rtdb, `presence/${userId}`), { online: true, lastSeen: serverTimestamp() });
+// Presence
+export const setUserOnline = (userId) => {
+  const userRef = ref(rtdb, `presence/${userId}`);
 
-export const setUserOffline = (userId) =>
-  set(ref(rtdb, `presence/${userId}`), { online: false, lastSeen: serverTimestamp() });
+  set(userRef, {
+    online: true,
+    lastSeen: { ".sv": "timestamp" }
+  });
+
+  onDisconnect(userRef).set({
+    online: false,
+    lastSeen: { ".sv": "timestamp" }
+  });
+};
