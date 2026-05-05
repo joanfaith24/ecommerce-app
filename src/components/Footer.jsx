@@ -70,27 +70,27 @@ function Footer() {
             With same-day delivery and a handpicked selection of luxury arrangements, we make it effortless to find the perfect flowers tailored to your taste.
           </p>
           <div className="flex gap-4">
-            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+            <a href="https://www.facebook.com" target="_blank" style={{ border: "1px solid #444", color: "#c9a84c" }}
               className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
               <FaFacebook />
             </a>
-            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+            <a href="https://www.instagram.com" target="_blank" style={{ border: "1px solid #444", color: "#c9a84c" }}
               className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
               <FaInstagram />
             </a>
-            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+            <a href="https://www.twitter.com" target="_blank" style={{ border: "1px solid #444", color: "#c9a84c" }}
               className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
               <FaTwitter/>
             </a>
-            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+            <a href="https://t.me/casadeflowers" target="_blank" style={{ border: "1px solid #444", color: "#c9a84c" }}
               className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
               <FaTelegram />
             </a>
-            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+            <a href="https://wa.me/639171234567" target="_blank" style={{ border: "1px solid #444", color: "#c9a84c" }}
               className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
               <FaWhatsapp />
             </a>
-            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+            <a href="https://www.tiktok.com" target="_blank" style={{ border: "1px solid #444", color: "#c9a84c" }}
               className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
               <FaTiktok/>
             </a>
