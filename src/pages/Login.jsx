@@ -1,11 +1,12 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { auth } from "../firebase.js";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  updateProfile
+  updateProfile,
+  onAuthStateChanged
 } from "firebase/auth";
 
 function Login() {
@@ -14,6 +15,17 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+    useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        navigate("/account");
+      }
+    });
+    return () => unsubscribe();
+  }, [navigate]);
+  
+
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });

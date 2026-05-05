@@ -1,34 +1,119 @@
 import { Link } from "react-router-dom";
+import { FaFacebook, FaInstagram, FaTelegram, FaWhatsapp, FaTwitter, FaTiktok } from "react-icons/fa";
 
 function Footer() {
   return (
     <footer style={{ backgroundColor: "#1a1a1a", color: "#d4d4d4" }} className="mt-20">
 
-      {/* Main Footer */}
-      <div className="flex flex-row gap-8 px-8 py-8">
+      <style>{`
+        .payment-grid {
+          display: flex;
+          flex-direction: row;
+          gap: 2px;
+        }
+      @media (max-width: 640px) {
+        .payment-grid {
+          flex-direction: row !important;
+          flex-wrap: no-wrap;
+          gap: 4px;
+        }
+        .payment-grid > div {
+          flex: 1;
+          min-width: 80px;
+          font-size: 7px;
+          padding: 6px 4px !important;
+          justify-content: center;
+        }
+      }
 
-        {/* Column 1 - Brand */}
-        <div style={{ flex: 2, minWidth: 0 }}>
-          <h2 className="text-xl tracking-widest font-light mb-4 text-center" style={{ color: "#c9a84c", fontFamily: "Georgia, serif" }}>
+        .footer-grid {
+          display: grid;
+          grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+          gap: 60px;
+          padding: 48px 30px;
+        }
+        .footer-brand {
+          grid-column: span 1;
+        }
+        @media (max-width: 1024px) {
+          .footer-grid {
+            grid-template-columns: 1fr 1fr 1fr !important;
+          }
+          .footer-brand {
+            grid-column: 1 / -1 !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .footer-grid {
+            grid-template-columns: 1fr 1fr !important;
+            padding: 30px 30px !important;
+          }
+          .footer-brand {
+            grid-column: 1 / -1 !important;
+          }
+        }
+      `}</style>
+
+      {/* Main Footer */}
+      <div className="footer-grid">
+        {/* Column 1 - Brand — full width on mobile */}
+        <div className="footer-brand">
+          <h2 className="text-xl tracking-widest font-light mb-4 text-center"
+            style={{ color: "#c9a84c", fontFamily: "Georgia, serif" }}>
             CASA <span className="text-sm">de</span> FLOWERS
           </h2>
           <div className="h-px mb-5" style={{ backgroundColor: "#c9a84c" }} />
-          <p className="text-sm leading-relaxed mb-3 text-justify" style={{ color: "#9a9a9a" }}>
-            Nestled in the heart of the city, Casa de Flowers is an elegant boutique flower shop offering the finest fresh blooms curated just for you. From grand celebrations to quiet expressions of love, we bring beauty to every moment.
+          <p className="text-sm leading-relaxed mb-3" style={{ color: "#9a9a9a" }}>
+            Nestled in the heart of the city, Casa de Flowers is an elegant boutique flower shop offering the finest fresh blooms curated just for you.
           </p>
-          <p className="text-sm leading-relaxed mb-6 text-justify" style={{ color: "#9a9a9a" }}>
-            With same-day delivery and a handpicked selection of luxury arrangements, we make it effortless to find the perfect flowers tailored to your taste, occasion, and style.
+          <p className="text-sm leading-relaxed mb-6" style={{ color: "#9a9a9a" }}>
+            With same-day delivery and a handpicked selection of luxury arrangements, we make it effortless to find the perfect flowers tailored to your taste.
           </p>
-          <div className="flex gap-3">
-            <a href="#" style={{ border: "1px solid #444", color: "#9a9a9a" }} className="w-9 h-9 rounded-full flex items-center justify-center text-xs">Fb</a>
-            <a href="#" style={{ border: "1px solid #444", color: "#9a9a9a" }} className="w-9 h-9 rounded-full flex items-center justify-center text-xs">Ig</a>
-            <a href="#" style={{ border: "1px solid #444", color: "#9a9a9a" }} className="w-9 h-9 rounded-full flex items-center justify-center text-xs">WA</a>
-            <a href="#" style={{ border: "1px solid #444", color: "#9a9a9a" }} className="w-9 h-9 rounded-full flex items-center justify-center text-xs">Tg</a>
+          <div className="flex gap-9">
+            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
+              <FaFacebook />
+            </a>
+            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
+              <FaInstagram />
+            </a>
+            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
+              <FaTwitter/>
+            </a>
+            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
+              <FaTelegram />
+            </a>
+            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
+              <FaWhatsapp />
+            </a>
+            <a href="#" style={{ border: "1px solid #444", color: "#c9a84c" }}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-xl">
+              <FaTiktok/>
+            </a>
           </div>
+              {/* Payment Options */}
+        <div className="flex gap-1 mt-8">
+          <h4 className="text-xs tracking-wide font-bold mb-1 mt-2 mr-3" style={{ color: "#c9a84c" }}>PAYMENT OPTIONS</h4>
+        
+          <div className="payment-grid">
+            {["Visa", "Mastercard", "GCash", "Maya"].map((pay) => (
+              <div key={pay}
+                className="flex justify-items-start gap-2 py-2 px-2 rounded text-sm"
+                style={{ backgroundColor: "#2a2a2a", color: "#777" }}>
+                <span>💳</span>
+                <span>{pay}</span>
+              </div>
+            ))}
+          </div>
+        </div>
         </div>
 
         {/* Categories */}
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div >
           <h4 className="text-xs tracking-widest font-bold mb-4 mt-2" style={{ color: "#c9a84c" }}>CATEGORIES</h4>
           <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
           <Link to="/shop/bouquets" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Bouquets</Link>
@@ -37,7 +122,7 @@ function Footer() {
         </div>
 
         {/* Events */}
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div>
           <h4 className="text-xs tracking-widest font-bold mb-4 mt-2" style={{ color: "#c9a84c" }}>EVENTS</h4>
           <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
           <Link to="/shop/anniversary" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Anniversary</Link>
@@ -48,11 +133,9 @@ function Footer() {
         </div>
 
         {/* Navigation */}
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div>
           <h4 className="text-xs tracking-widest font-bold mb-4 mt-2" style={{ color: "#c9a84c" }}>NAVIGATION</h4>
           <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
-          <Link to="/" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Home</Link>
-          <Link to="/shop" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Shop</Link>
           <Link to="/about" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>About Us</Link>
           <Link to="/locations" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Location</Link>
           <Link to="/delivery" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Delivery</Link>
@@ -62,40 +145,19 @@ function Footer() {
         </div>
 
         {/* Store Hours + Contact */}
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div>
           <h4 className="text-xs tracking-widest font-bold mb-4 mt-2" style={{ color: "#c9a84c" }}>STORE HOURS</h4>
-          <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
+          <div className="w-8 h-px mb-2" style={{ backgroundColor: "#333" }} />
           <p className="text-sm mb-1" style={{ color: "#9a9a9a" }}>Mon - Sun</p>
           <p className="text-sm mb-6" style={{ color: "#9a9a9a" }}>8:00 AM - 8:00 PM</p>
-
-          <h4 className="text-xs tracking-widest font-bold mb-4 mt-4" style={{ color: "#c9a84c" }}>CONTACT</h4>
+          <h4 className="text-xs tracking-widest font-bold mb-1 mt-8" style={{ color: "#c9a84c" }}>CONTACT</h4>
           <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
           <a href="tel:+6328123456" className="block text-sm mb-2" style={{ color: "#9a9a9a" }}>+63 2 8123 4567</a>
           <a href="mailto:order@casadeflowers.ph" className="block text-sm mb-2" style={{ color: "#9a9a9a" }}>order@casadeflowers.ph</a>
           <a href="https://wa.me/639171234567" className="block text-sm" style={{ color: "#9a9a9a" }}>WhatsApp Us</a>
         </div>
 
-        {/* Payment Options */}
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h4 className="text-xs tracking-widest font-bold mb-4 mt-2" style={{ color: "#c9a84c" }}>PAYMENT OPTIONS</h4>
-          <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
-          <div className="flex flex-col gap-2">
-            {[
-              { icon: "💳", label: "Visa" },
-              { icon: "💳", label: "Mastercard" },
-              { icon: "📱", label: "GCash" },
-              { icon: "📱", label: "Maya" },
-            ].map((pay) => (
-              <div
-                key={pay.label}
-                className="flex items-center justify-center gap-2 py-3 rounded text-sm"
-                style={{ backgroundColor: "#2a2a2a", color: "#777" }}>
-                <span>{pay.icon}</span>
-                <span>{pay.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+
 
       </div>
 

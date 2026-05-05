@@ -36,7 +36,7 @@ const { addToCart, toggleWishlist, isInWishlist, currency, convertPrice } = useC
   };
 
   return (
-    <main className="max-w-7xl mx-auto px-6 md:px-12 py-12">
+    <main className="max-w-7xl mx-auto px-6 md:px-12 py-12" style={{ paddingTop: "160px" }}>
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs text-gray-400 mb-8 tracking-widest">
         <Link to="/" className="hover:text-amber-800">HOME</Link>

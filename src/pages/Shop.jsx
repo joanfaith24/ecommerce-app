@@ -1,13 +1,19 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { products } from "../data/products.js";
 import ProductCard from "../components/ProductCard.jsx";
+
 
 function Shop() {
   const { category } = useParams();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState("default");
-  const [searchQuery, setSearchQuery] = useState("");
+const [searchParams] = useSearchParams();
+const searchQuery = searchParams.get("search") || "";
+
+
+
+
 
   useEffect(() => {
     if (category) {
@@ -20,18 +26,22 @@ function Shop() {
       setSelectedCategory("All");
     }
   }, [category]);
-
-  const categories = [
+const categories = [
   "All",
-  "Fresh Flowers",
   "Bouquets",
-  "Luxury Flowers",
-  "Baskets",
-  "Roses",
+  "Basket",
+  "Vase",
+  "Anniversary Flowers",
+  "Birthday Flowers",
   "Balloons",
-  "Bridal",
-  "VIP",
-  "Plants",
+  "Weddings",
+  "Special Events",
+  "Valentine's Day",
+  "Terrarium",
+  "Home Decor",
+  "Gift Sets",
+  "Christmas Season",
+  "Spring Season",
 ];
 
   const filteredProducts = products
@@ -56,16 +66,7 @@ function Shop() {
         </p>
       </div>
 
-      {/* Search */}
-      <div className="mb-8">
-        <input
-          type="text"
-          placeholder="Search products..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full md:w-96 border-b border-gray-300 py-2 text-sm focus:outline-none focus:border-amber-800"
-        />
-      </div>
+
 
       <div className="flex flex-col md:flex-row gap-8">
         {/* Sidebar Filters */}

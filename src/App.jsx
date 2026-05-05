@@ -18,6 +18,8 @@ import Delivery from "./pages/Delivery.jsx";
 import FAQ from "./pages/FAQ.jsx";
 import Privacy from "./pages/Privacy.jsx";
 import Terms from "./pages/Terms.jsx";
+import FloatingButtons from "./components/FloatingButtons";
+
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -54,6 +56,7 @@ function App() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
       </Routes>
+      <FloatingButtons />
       <Footer />
     </div>
   );

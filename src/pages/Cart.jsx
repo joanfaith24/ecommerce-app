@@ -7,7 +7,7 @@ const { cartItems, removeFromCart, updateQuantity, totalPrice, currency, convert
 
   if (cartItems.length === 0) {
     return (
-      <main className="max-w-7xl mx-auto px-6 md:px-12 py-20 text-center">
+      <main className="max-w-7xl mx-auto px-6 md:px-12 py-20 text-center" style={{ paddingTop: "120px" }}>
         <h1 className="text-3xl tracking-widest font-light mb-6" style={{ color: "#8B6914" }}>
           YOUR CART
         </h1>
@@ -23,7 +23,7 @@ const { cartItems, removeFromCart, updateQuantity, totalPrice, currency, convert
   }
 
   return (
-    <main className="max-w-7xl mx-auto px-6 md:px-12 py-12">
+    <main className="max-w-7xl mx-auto px-6 md:px-12 py-12" style={{ paddingTop: "120px" }}>
       {/* Header */}
       <h1 className="text-3xl tracking-widest font-light mb-12" style={{ color: "#8B6914" }}>
         YOUR CART
@@ -87,7 +87,7 @@ const { cartItems, removeFromCart, updateQuantity, totalPrice, currency, convert
               {/* Total */}
               <div className="text-right">
                 <p className="text-sm text-gray-800">
-                  PHP {(item.price * item.quantity).toLocaleString()}
+                  {currency.code} {convertPrice(item.price * item.quantity)}
                 </p>
               </div>
             </div>
