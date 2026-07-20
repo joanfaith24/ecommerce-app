@@ -144,7 +144,7 @@ const { addToCart, toggleWishlist, isInWishlist, currency, convertPrice } = useC
               🌸 <span>Fresh flowers guaranteed</span>
             </p>
             <p className="text-xs text-gray-400 flex items-center gap-2">
-              📦 <span>Signature Maison Des Fleurs packaging</span>
+              📦 <span>Signature Casa de Flowers packaging</span>
             </p>
           </div>
         </div>

@@ -115,33 +115,36 @@ function Footer() {
         {/* Categories */}
         <div >
           <h4 className="text-xs tracking-widest font-bold mb-4 mt-2" style={{ color: "#c9a84c" }}>CATEGORIES</h4>
-          <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
-          <Link to="/shop/bouquets" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Bouquets</Link>
-          <Link to="/shop/balloons" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Balloons</Link>
-          <Link to="/shop/home-decor" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Home Decor</Link>
+          <Link
+            to="/shop/bouquets"
+            className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">
+            Bouquets
+          </Link>
+          <Link to="/shop/balloons" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Balloons</Link>
+          <Link to="/shop/home-decor" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Home Decor</Link>
         </div>
 
         {/* Events */}
         <div>
           <h4 className="text-xs tracking-widest font-bold mb-4 mt-2" style={{ color: "#c9a84c" }}>EVENTS</h4>
           <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
-          <Link to="/shop/anniversary" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Anniversary</Link>
-          <Link to="/shop/valentines" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Valentines</Link>
-          <Link to="/shop/birthdays" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Birthdays</Link>
-          <Link to="/shop/christmas" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Christmas</Link>
-          <Link to="/shop/opening" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Opening</Link>
+          <Link to="/shop/anniversary" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Anniversary</Link>
+          <Link to="/shop/valentines" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Valentines</Link>
+          <Link to="/shop/birthdays" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Birthdays</Link>
+          <Link to="/shop/christmas" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Christmas</Link>
+          <Link to="/shop/opening" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Opening</Link>
         </div>
 
         {/* Navigation */}
         <div>
           <h4 className="text-xs tracking-widest font-bold mb-4 mt-2" style={{ color: "#c9a84c" }}>NAVIGATION</h4>
           <div className="w-8 h-px mb-4" style={{ backgroundColor: "#333" }} />
-          <Link to="/about" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>About Us</Link>
-          <Link to="/locations" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Location</Link>
-          <Link to="/delivery" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Delivery</Link>
-          <Link to="/faq" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>FAQ's</Link>
-          <Link to="/privacy" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Privacy Policy</Link>
-          <Link to="/terms" className="block text-sm mb-3" style={{ color: "#9a9a9a" }}>Terms & Conditions</Link>
+          <Link to="/about" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">About Us</Link>
+          <Link to="/locations" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Location</Link>
+          <Link to="/delivery" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Delivery</Link>
+          <Link to="/faq" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">FAQ's</Link>
+          <Link to="/privacy" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Privacy Policy</Link>
+          <Link to="/terms" className="block text-sm mb-3 text-[#9a9a9a] hover:text-[#c9a84c] transition-colors duration-100">Terms & Conditions</Link>
         </div>
 
         {/* Store Hours + Contact */}
